@@ -1,0 +1,25 @@
+{
+ "dataset": "bank",
+ "n_runs": 40,
+ "core": [
+  "Age",
+  "Gender",
+  "IsActiveMember"
+ ],
+ "within_all": {
+  "spearman": 0.9785858585858584,
+  "spearman_sd": 0.02980328663581417,
+  "kendall": 0.939753086419753,
+  "top5_jaccard": 1.0,
+  "top5_jaccard_sd": 0.0,
+  "n_pairs": 180
+ },
+ "cross_all": {
+  "spearman": 0.8448484848484848,
+  "spearman_sd": 0.1444714250425005,
+  "kendall": 0.7688888888888888,
+  "top5_jaccard": 0.7222222222222221,
+  "top5_jaccard_sd": 0.12422599874998834,
+  "n_pairs": 60
+ }
+}

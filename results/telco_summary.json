@@ -1,0 +1,24 @@
+{
+ "dataset": "telco",
+ "n_runs": 40,
+ "core": [
+  "Contract",
+  "tenure"
+ ],
+ "within_all": {
+  "spearman": 0.9506335282651072,
+  "spearman_sd": 0.05793629670482156,
+  "kendall": 0.8590643274853801,
+  "top5_jaccard": 0.7896825396825398,
+  "top5_jaccard_sd": 0.1869296144970457,
+  "n_pairs": 180
+ },
+ "cross_all": {
+  "spearman": 0.8792397660818712,
+  "spearman_sd": 0.0570397317752438,
+  "kendall": 0.7319688109161793,
+  "top5_jaccard": 0.6849206349206348,
+  "top5_jaccard_sd": 0.19941177038935307,
+  "n_pairs": 60
+ }
+}

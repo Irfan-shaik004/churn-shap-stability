@@ -1,0 +1,11 @@
+,topk_frequency
+Age,1.0
+Gender,1.0
+IsActiveMember,1.0
+Balance,0.75
+NumOfProducts,0.75
+Geography,0.5
+CreditScore,0.0
+EstimatedSalary,0.0
+HasCrCard,0.0
+Tenure,0.0

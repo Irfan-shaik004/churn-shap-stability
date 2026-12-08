@@ -1,0 +1,11 @@
+,mean_rank,lo,hi
+Age,1.0,1.0,1.0
+IsActiveMember,2.75,2.6,2.88
+NumOfProducts,3.35,2.65,4.15
+Gender,4.2,3.98,4.42
+Geography,4.9,4.55,5.25
+Balance,5.15,4.97,5.32
+CreditScore,7.25,7.02,7.5
+EstimatedSalary,7.8,7.52,8.07
+Tenure,8.75,8.52,8.95
+HasCrCard,9.85,9.68,9.98

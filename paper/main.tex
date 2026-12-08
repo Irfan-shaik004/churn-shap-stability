@@ -1,5 +1,7 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{float}
+\raggedbottom
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{booktabs}
@@ -35,6 +37,7 @@ General concerns about explanation reliability are well documented. Practitioner
 
 \paragraph{Contributions.} (i) A reproducible protocol that measures global SHAP stability with rank correlation, top-$k$ overlap and bootstrap confidence intervals on mean rank; (ii) results on two churn datasets showing that equal accuracy does not imply equal explanations; (iii) a controlled check showing that a large part of one case of disagreement is attributable to model misspecification; and (iv) a simple ``stable core'' summary of features that are robust across all models and seeds. We make no claim of a new explanation method; this is an empirical study of existing tools applied to churn.
 
+\clearpage
 \section{Related Work}
 \paragraph{Churn prediction.} Comparative studies of machine-learning methods for churn are common; for example, boosted models were found to outperform their unboosted counterparts on a telecom task \cite{vafeiadis2015comparison}, and hybrid logistic-regression/decision-tree models have been proposed to balance accuracy and comprehensibility \cite{decaigny2018hybrid}. These studies focus on predictive performance; the stability of the accompanying explanations is generally not their object.
 
@@ -49,6 +52,7 @@ General concerns about explanation reliability are well documented. Practitioner
 
 \paragraph{Models.} Logistic regression (LR, $C=1$, class-weight balanced), random forest (RF, 300 trees, min leaf 5, balanced subsample weights), XGBoost (XGB, 300 trees, depth 4, learning rate 0.05, subsample and column sampling 0.8, positive-class weight equal to the class ratio) and LightGBM (LGBM, 300 trees, 15 leaves, same learning rate and sampling). Hyperparameters were fixed in advance to sensible values and \emph{not} tuned; this keeps the comparison simple but means absolute accuracies are not optimised.
 
+\clearpage
 \section{Protocol and Metrics}
 \paragraph{Repeated splits.} For seeds $s=0,\dots,9$ we draw a stratified 80/20 train/test split with seed $s$, fit every model with random state $s$, and evaluate on the test set. We report ROC-AUC, PR-AUC, F1 and recall at threshold 0.5 (mean $\pm$ standard deviation over the 10 splits).
 
@@ -58,7 +62,7 @@ General concerns about explanation reliability are well documented. Practitioner
 
 \section{Results}
 \subsection{Predictive performance (RQ1)}
-\begin{table}[t]
+\begin{table}[H]
 \centering\small
 \caption{Test performance, mean $\pm$ s.d.\ over 10 stratified splits.}
 \label{tab:perf}
@@ -67,7 +71,7 @@ General concerns about explanation reliability are well documented. Practitioner
 On Telco all four models are within \(0.006\) ROC-AUC of each other (Table~\ref{tab:perf}), with LR nominally best. On Bank the tree ensembles reach ROC-AUC $\approx$ \BankXGBAUC{} while LR lags at \BankLRAUC{} (PR-AUC \BankLRPR{} versus \BankXGBPR{} for XGBoost). We note that on Telco the models are essentially tied, so which model is ``best'' depends on the metric and is not meaningful at these sample sizes.
 
 \subsection{Stability within and across models (RQ2, RQ3)}
-\begin{table}[t]
+\begin{table}[H]
 \centering\small
 \caption{Stability of global SHAP rankings (mean $\pm$ s.d.\ over pairs). Spearman $\rho$ between importance vectors; Jaccard overlap of the top-5 and top-3 feature sets.}
 \label{tab:stab}
@@ -78,7 +82,7 @@ On Telco all four models are within \(0.006\) ROC-AUC of each other (Table~\ref{
 
 \paragraph{Bank.} Within each model the top-5 set is identical across all splits (Jaccard \BankWithinJacFive{}) and $\rho=\BankWithinRho$. Across the three tree models agreement is high ($\rho=\BankTreeRho$), but LR agrees poorly with them ($\rho=\BankLRTreeRho$, top-3 Jaccard $\BankLRTreeJacThree$). The stable core is \BankCoreKFive{} at $k=5$ and \BankCoreKThree{} at $k=3$. Because Bank has few features, the $k=5$ criterion is permissive and its core should be read cautiously.
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.48\linewidth]{../figures/telco_rank_ci.pdf}\hfill
 \includegraphics[width=0.48\linewidth]{../figures/bank_rank_ci.pdf}
@@ -86,7 +90,7 @@ On Telco all four models are within \(0.006\) ROC-AUC of each other (Table~\ref{
 \label{fig:rank}
 \end{figure}
 
-\begin{table}[t]
+\begin{table}[H]
 \centering\small
 \caption{Mean attribution share (\% of total mean $|$SHAP$|$) for the six highest-ranked features, by model.}
 \label{tab:share}
@@ -118,6 +122,7 @@ Feature & LR & RF & XGB & LGBM \\
 \subsection{Explaining the LR divergence on Bank}
 Table~\ref{tab:share} shows that LR assigns only \BankNOPLR\% of attribution to \texttt{NumOfProducts}, against \BankNOPRF--\BankNOPLGBM\% for the tree models. A likely reason is that the relationship between the number of products and churn is not monotone, which a linear model with a single numeric term cannot represent. To test this we refit LR with \texttt{NumOfProducts} as a categorical variable and an added age-squared term, keeping all else fixed (10 splits). ROC-AUC rises from \BankLRAUC{} to \AblAUC{}, PR-AUC from \BankLRPR{} to \AblPR{}, and the attribution to \texttt{NumOfProducts} rises from \BankNOPLR\% to \AblNOP\%. Mean Spearman agreement with the tree models improves from \BankLRTreeRho{} to \AblRho{}, which is a partial but not complete recovery; other differences remain (for example LR assigns larger shares to \texttt{Geography} and \texttt{Gender}). We therefore conclude that misspecification explains a substantial part, not all, of the divergence.
 
+\clearpage
 \section{Discussion}
 \paragraph{Accuracy does not certify the explanation.} On Telco, four models with indistinguishable accuracy produce rankings that differ more across models than across seeds. An analyst who picks a model by AUC alone is implicitly picking an explanation. Reporting agreement across several reasonable models, or a stable core, is a cheap safeguard.
 
@@ -133,12 +138,13 @@ Table~\ref{tab:share} shows that LR assigns only \BankNOPLR\% of attribution to 
 \section{Conclusion}
 For two public churn benchmarks, models of equal or near-equal accuracy can disagree about which customer attributes matter, and in the Bank case a large part of that disagreement traces to a misspecified linear model. Within a given model, SHAP rankings are stable across splits. We recommend reporting explanations from several models and the stable core of features, rather than one model's ranking. Code and result tables are provided for reproduction.
 
-\paragraph{Reproducibility.} All results were produced with the released scripts (fixed seeds 0--9). Numbers in this paper are generated from the result files by script. Code: \texttt{[GitHub URL]} % TODO: add repo URL
+\paragraph{Reproducibility.} All results were produced with the released scripts (fixed seeds 0--9). Numbers in this paper are generated from the result files by script. Code: \url{https://github.com/Irfan-shaik004/churn-shap-stability}
 
 \paragraph{AI assistance.} An AI assistant (Claude, Anthropic) was used to help write analysis code and draft text. The author selected the topic, directed the study, reviewed the results and text, and is solely responsible for the content.
 
 \paragraph{Funding and acknowledgements.} The author received no external funding and has no acknowledgements to declare.
 
+\clearpage
 \begin{thebibliography}{99}\small
 \bibitem{lundberg2017unified} S.~M. Lundberg and S.-I. Lee. A unified approach to interpreting model predictions. In \emph{Advances in Neural Information Processing Systems 30}, 2017.
 \bibitem{lundberg2020local} S.~M. Lundberg, G.~Erion, H.~Chen, A.~DeGrave, J.~M. Prutkin, B.~Nair, R.~Katz, J.~Himmelfarb, N.~Bansal, and S.-I. Lee. From local explanations to global understanding with explainable AI for trees. \emph{Nature Machine Intelligence}, 2(1):56--67, 2020. doi:10.1038/s42256-019-0138-9.
